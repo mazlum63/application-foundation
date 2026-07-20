@@ -1,0 +1,48 @@
+@defer(when permissions){
+  <div class="custom-modal-container">
+  <div class="header">
+    <h2>
+      {{ "HelpdeskGeneral__Button:Permissions" | localization }} -
+      <span>Name</span>
+    </h2>
+  </div>
+  <div class="body">
+    @if(permissions){
+    <div class="permission-container">
+      <mat-tab-group color="accent" animationDuration="0ms">
+        @for (permissionGroups of permissions.permissionGroups; track $index) {
+        <mat-tab [label]="permissionGroups.displayName | localization">
+          @for(permission of permissionGroups.permissions; track $index) {
+          <mat-checkbox
+            [checked]="permission.isGranted"
+            (change)="changePermission(permission)"
+            >{{ permission.displayName | localization }}</mat-checkbox
+          >
+          }
+        </mat-tab>
+        }
+      </mat-tab-group>
+    </div>
+    }
+  </div>
+  <div class="footer">
+    <button
+      class="button"
+      mat-flat-button
+      color="accent"
+      (click)="closeModal()"
+    >
+      {{ "HelpdeskGeneral__Button:Cancel" | localization }}
+    </button>
+    <button
+      class="button"
+      mat-flat-button
+      color="primary"
+      (click)="savePermission()"
+    >
+      {{ "HelpdeskGeneral__Button:Save" | localization }}
+    </button>
+  </div>
+</div>
+
+}

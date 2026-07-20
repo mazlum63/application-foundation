@@ -1,0 +1,11 @@
+{
+  "BEOnly:LoginWith2fa:Title": "Zwei-Faktor-Authentifizierung",
+  "BEOnly:LoginWith2fa:Message": "Ihre Anmeldung ist mit einer Authentifizierungs-App geschützt. Bitte geben Sie unten Ihren Authentifizierungscode ein.",
+  "BEOnly:LoginWith2fa:Form:Code:Label": "Authentifizierungscode",
+  "BEOnly:LoginWith2fa:Form:Code:Placeholder": "000-000",
+  "BEOnly:LoginWith2fa:Form:Remember:Label": "Dieses Gerät merken",
+  "BEOnly:LoginWith2fa:RecoveryCodesHint": "Keinen Zugriff auf Ihr Authentifizierungsgerät?",
+  "BEOnly:LoginWith2fa:Link:LoginWithRecoveryCode": "Sie können sich mit einem Wiederherstellungscode anmelden.",
+  "BEOnly:LoginWith2fa:Error:InvalidCode": "Ungültiger Authentifizierungscode.",
+  "BEOnly:LoginWith2fa:Error:2FAUserNotLoad": "Zwei-Faktor-Authentifizierungsbenutzer konnte nicht geladen werden."
+}

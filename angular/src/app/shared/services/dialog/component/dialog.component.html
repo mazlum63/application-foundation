@@ -1,0 +1,36 @@
+<div class="dialog-handler">
+  <div>
+    @if(data.type === 'error'){
+    <mat-icon [className]="data.type + ' dialog-icon'">cancel</mat-icon>
+    } @if(data.type === 'info'){
+    <mat-icon [className]="data.type + ' dialog-icon'">info</mat-icon>
+    } @if(data.type === 'warning'){
+    <mat-icon [className]="data.type + ' dialog-icon'">warning</mat-icon>
+    } @if(data.type === 'success'){
+    <mat-icon [className]="data.type + ' dialog-icon'">check_circle</mat-icon>
+    }
+  </div>
+  <div>
+    @if(data.responseInfo.code) {
+    <h2 class="code">{{ data.responseInfo.code | localization }}</h2>
+    } @if(data.responseInfo.message) {
+    <p class="message">{{ data.responseInfo.message | localization }}</p>
+    } @if(data.responseInfo.details) {
+    <p class="details">{{ data.responseInfo.details | localization }}</p>
+    }
+  </div>
+  <mat-dialog-actions align="center">
+    @if(data.type === 'warning'){
+    <button mat-stroked-button [mat-dialog-close]="true">
+      {{ "HelpdeskGeneral__Button:Ok" | localization }}
+    </button>
+    }
+    <button mat-flat-button mat-dialog-close cdkFocusInitial>
+      {{
+        data.type === "warning"
+          ? ("HelpdeskGeneral__Button:Cancel" | localization)
+          : ("HelpdeskGeneral__Button:Ok" | localization)
+      }}
+    </button>
+  </mat-dialog-actions>
+</div>

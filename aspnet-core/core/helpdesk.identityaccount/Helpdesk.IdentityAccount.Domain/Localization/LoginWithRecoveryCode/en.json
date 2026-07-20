@@ -1,0 +1,7 @@
+{
+  "BEOnly:LoginWithRecoveryCode:Title": "Recovery code verification",
+  "BEOnly:LoginWithRecoveryCode:Message": "You have requested to log in with a recovery code. This login will not be remembered until you provide an authenticator app code at log in or disable 2FA and log in again.",
+  "BEOnly:LoginWithRecoveryCode:Form:Code:Label": "Recovery Code",
+  "BEOnly:LoginWithRecoveryCode:Form:Code:Placeholder": "RecoveryCode",
+  "BEOnly:LoginWithRecoveryCode:Error:InvalidCode": "Invalid recovery code entered."
+}

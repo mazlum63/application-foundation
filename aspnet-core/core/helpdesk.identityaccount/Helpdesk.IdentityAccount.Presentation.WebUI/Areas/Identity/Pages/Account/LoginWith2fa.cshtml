@@ -1,0 +1,36 @@
+﻿@page
+@model LoginWith2faModel
+@{
+    ViewData["Title"] = Model.localizer["IdentityAccount__BEOnly:LoginWith2fa:Title"];
+}
+
+
+
+<div class="page-container">
+    <section class="shadow rounded-2 p-4" style="width: 100%; max-width: 600px">
+        <h1>@ViewData["Title"]</h1>
+        <p class="fs-5">@Model.localizer["IdentityAccount__BEOnly:LoginWith2fa:Message"]</p>
+        <form method="post" asp-route-returnUrl="@Model.ReturnUrl">
+            <input asp-for="RememberMe" type="hidden" />
+            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+            <div class="form-floating mb-3">
+                <input asp-for="Input.TwoFactorCode" class="form-control" autocomplete="off" />
+                <label asp-for="Input.TwoFactorCode" class="form-label">@Model.localizer["IdentityAccount__BEOnly:LoginWith2fa:Form:Code:Label"]</label>
+                <span asp-validation-for="Input.TwoFactorCode" class="text-danger"></span>
+            </div>
+            <div class="checkbox mb-3">
+                <label asp-for="Input.RememberMachine" class="form-label">
+                    <input asp-for="Input.RememberMachine" />
+                    @Model.localizer["IdentityAccount__BEOnly:LoginWith2fa:Form:Remember:Label"]
+                </label>
+            </div>
+            <div>
+                <button type="submit" class="w-100 btn text-white" style="background-color: #3f51b5;">@Model.localizer["HelpdeskGeneral__Button:Login"]</button>
+            </div>
+        </form>
+        <p>
+            @Model.localizer["IdentityAccount__BEOnly:LoginWith2fa:RecoveryCodesHint"]<br />
+            <a id="recovery-code-login" asp-page="./LoginWithRecoveryCode" asp-route-returnUrl="@Model.ReturnUrl">@Model.localizer["IdentityAccount__BEOnly:LoginWith2fa:Link:LoginWithRecoveryCode"]</a>
+        </p>
+    </section>
+</div>

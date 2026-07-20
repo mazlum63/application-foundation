@@ -1,0 +1,11 @@
+{
+  "BEOnly:LoginWith2fa:Title": "Two-factor authentication",
+  "BEOnly:LoginWith2fa:Message": "Your login is protected with an authenticator app. Enter your authenticator code below.",
+  "BEOnly:LoginWith2fa:Form:Code:Label": "Authenticator code",
+  "BEOnly:LoginWith2fa:Form:Code:Placeholder": "000-000",
+  "BEOnly:LoginWith2fa:Form:Remember:Label": "Remember this machine",
+  "BEOnly:LoginWith2fa:RecoveryCodesHint": "Don't have access to your authenticator device?",
+  "BEOnly:LoginWith2fa:Link:LoginWithRecoveryCode": "You can log in with a recovery code.",
+  "BEOnly:LoginWith2fa:Error:InvalidCode": "Invalid authenticator code.",
+  "BEOnly:LoginWith2fa:Error:2FAUserNotLoad": "Unable to load two-factor authentication user."
+}

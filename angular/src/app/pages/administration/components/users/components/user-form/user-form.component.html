@@ -1,0 +1,165 @@
+
+<div>
+  <div class="custom-modal-container">
+    <div class="header">
+      @if(currentUser()){
+      <h2>{{ "IdentityAccount__Users:Page:Form:Edit:Header" | localization }}</h2>
+      }@else {
+      <h2>{{ "IdentityAccount__Users:Page:Form:Create:Header" | localization }}</h2>
+      }
+    </div>
+    <div class="body">
+      <mat-tab-group
+        mat-stretch-tabs="false"
+        mat-align-tabs="start"
+        color="accent"
+      >
+        <form class="user-modal-form" [formGroup]="userModalForm">
+          <mat-tab [label]="'IdentityAccount__Users:Page:Form:Tab:UserInfo' | localization">
+            <div class="modal-tab-container">
+              <mat-form-field appearance="outline">
+                <mat-label>{{
+                  "HelpdeskGeneral__Form:Username:Label" | localization
+                }}</mat-label>
+                <input
+                  matInput
+                  [placeholder]="
+                    'HelpdeskGeneral__Form:Username:Placeholder' | localization
+                  "
+                  formControlName="username"
+                  type="text"
+                />
+                <mat-error>{{
+                  getInputErrorMessage(username) | localization
+                }}</mat-error>
+              </mat-form-field>
+              <mat-form-field appearance="outline" class="form-password">
+                <mat-label>{{
+                  "HelpdeskGeneral__Form:Password:Label" | localization
+                }}</mat-label>
+                <input
+                  [type]="passOpen() ? 'text' : 'password'"
+                  matInput
+                  [placeholder]="
+                    'HelpdeskGeneral__Form:Password:Placeholder' | localization
+                  "
+                  formControlName="password"
+                />
+                <mat-icon
+                  style="cursor: pointer"
+                  matSuffix
+                  (click)="togglePassVisibility()"
+                  >{{ passOpen() ? "visibility" : "visibility_off" }}</mat-icon
+                >
+                @if(!currentUser()){
+                <mat-hint>{{
+                  "HelpdeskGeneral__Form:Password:Hint" | localization
+                }}</mat-hint>
+                }
+                <mat-error>{{
+                  getInputErrorMessage(password) | localization
+                }}</mat-error>
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>{{
+                  "HelpdeskGeneral__Form:Name:Label" | localization
+                }}</mat-label>
+                <input
+                  matInput
+                  [placeholder]="'HelpdeskGeneral__Form:Name:Placeholder' | localization"
+                  formControlName="name"
+                  type="text"
+                />
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>{{
+                  "HelpdeskGeneral__Form:Surname:Label" | localization
+                }}</mat-label>
+                <input
+                  matInput
+                  [placeholder]="
+                    'HelpdeskGeneral__Form:Surname:Placeholder' | localization
+                  "
+                  formControlName="surname"
+                  type="text"
+                />
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>{{
+                  "HelpdeskGeneral__Form:Email:Label" | localization
+                }}</mat-label>
+                <input
+                  matInput
+                  [placeholder]="
+                    'HelpdeskGeneral__Form:Email:Placeholder' | localization
+                  "
+                  formControlName="email"
+                  type="email"
+                />
+                <mat-error>{{
+                  getInputErrorMessage(email) | localization
+                }}</mat-error>
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>{{
+                  "HelpdeskGeneral__Form:Phone:Label" | localization
+                }}</mat-label>
+                <input
+                  matInput
+                  [placeholder]="
+                    'HelpdeskGeneral__Form:Phone:Placeholder' | localization
+                  "
+                  formControlName="phone"
+                  type="text"
+                />
+              </mat-form-field>
+
+              <section class="example-section">
+                <p>
+                  <mat-checkbox formControlName="active">{{
+                    "IdentityAccount__Users:Page:Form:Active" | localization
+                  }}</mat-checkbox>
+                </p>
+                <p>
+                  <mat-checkbox formControlName="lockoutEnabled">{{
+                    "IdentityAccount__Users:Page:Form:Lock" | localization
+                  }}</mat-checkbox>
+                </p>
+              </section>
+            </div>
+          </mat-tab>
+          <mat-tab [label]="'IdentityAccount__Users:Page:Form:Tab:Roles' | localization">
+            <div class="modal-tab-container" formGroupName="userRoles">
+              @if(roles){ @for (role of roles; track $index;) {
+              <p>
+                <mat-checkbox [formControlName]="role.name">{{
+                  role.name
+                }}</mat-checkbox>
+              </p>
+              } }
+            </div>
+          </mat-tab>
+        </form>
+      </mat-tab-group>
+    </div>
+    <div class="footer">
+      <button
+        class="button"
+        mat-flat-button
+        color="accent"
+        (click)="closeUserModal()"
+      >
+        {{ "HelpdeskGeneral__Button:Cancel" | localization }}
+      </button>
+      <button
+        class="button"
+        mat-flat-button
+        color="primary"
+        (click)="save()"
+        [disabled]="!userModalForm.valid"
+      >
+        {{ "HelpdeskGeneral__Button:Save" | localization }}
+      </button>
+    </div>
+  </div>
+</div>

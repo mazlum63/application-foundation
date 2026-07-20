@@ -1,0 +1,11 @@
+{
+  "BEOnly:Login:Title": "Anmelden",
+  "BEOnly:Login:Remember:Label": "Angemeldet bleiben?",
+  "BEOnly:Login:Link:ForgotYourPassword": "Passwort vergessen?",
+  "BEOnly:Login:Link:ResendEmailConfirmation": "Bestätigungs-E-Mail erneut senden",
+  "BEOnly:Login:Error:InvalidInput": "Ungültige E-Mail-Adresse oder ungültiges Passwort.",
+  "BEOnly:Login:Error:EmailConfirm": "Bitte bestätigen Sie Ihre E-Mail-Adresse.",
+  "BEOnly:Login:Error:LockedOut": "Benutzerkonto gesperrt.",
+  "BEOnly:Login:Error:AccessFailed": "Ungültiger Anmeldeversuch. Sie haben noch {0} Versuche.",
+  "BEOnly:Login:Error:LockedForOneDay": "Benutzer für {0} Stunden gesperrt."
+}

@@ -1,0 +1,250 @@
+@if(usersData()?.items.length > 0){
+<div class="administration-page">
+  <section class="header-container">
+    <h1 class="header">
+      {{ "IdentityAccount__Administration:General:Users" | localization }}
+    </h1>
+    <button
+      mat-flat-button
+      color="primary"
+      class="add-button"
+      (click)="createUser()"
+      *appPermission="'UserCreate'"
+    >
+      <mat-icon class="side-icon">add</mat-icon>
+      <span>{{
+        "IdentityAccount__Users:Page:Header:Button:NewUser" | localization
+      }}</span>
+    </button>
+  </section>
+  @if (usersData) {
+  <section class="user-container">
+    <div style="display: flex; justify-content: space-between">
+      <mat-form-field appearance="outline">
+        <mat-label>{{
+          "IdentityAccount__Users:Page:Header:Search:Label" | localization
+        }}</mat-label>
+        <input
+          matInput
+          [placeholder]="
+            'IdentityAccount__Users:Page:Header:Search:Placeholder'
+              | localization
+          "
+          type="text"
+          (keyup)="updateFilter($event)"
+        />
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>{{
+          "IdentityAccount__Users:Page:Header:ShowCount:Label" | localization
+        }}</mat-label>
+        <mat-select [(value)]="pageLimit" (selectionChange)="ngOnInit()">
+          <mat-option [value]="5">5</mat-option>
+          <mat-option [value]="10">10</mat-option>
+          <mat-option [value]="20">20</mat-option>
+          <mat-option [value]="50">50</mat-option>
+          <mat-option [value]="100">100</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <ngx-datatable
+      class="material"
+      [rows]="usersData()?.items"
+      [columnMode]="columnMode.force"
+      [externalPaging]="true"
+      [count]="usersData().totalCount"
+      [offset]="pageNumber"
+      [limit]="pageLimit"
+      (page)="setPage($event)"
+      [headerHeight]="40"
+      [footerHeight]="50"
+      [rowHeight]="40"
+      style="border-radius: 10px; padding: 10px"
+      [messages]="messages"
+      [scrollbarH]="true"
+    >
+      <ngx-datatable-column
+        [name]="'HelpdeskGeneral__Table:Header:Actions' | localization"
+        [sortable]="false"
+        [maxWidth]="300"
+      >
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          <div>
+            <button class="table-button" [matMenuTriggerFor]="menu">
+              <mat-icon style="font-size: 14px; height: initial"
+                >settings</mat-icon
+              >
+              <span>{{
+                "HelpdeskGeneral__Button:Actions" | localization
+              }}</span>
+            </button>
+            <mat-menu #menu="matMenu">
+              <button
+                mat-menu-item
+                (click)="editUser(row)"
+                *appPermission="'UserEdit'"
+              >
+                {{ "HelpdeskGeneral__Button:Edit" | localization }}
+              </button>
+              <button
+                mat-menu-item
+                (click)="editUserPermission(row)"
+                *appPermission="'UserEdit'"
+              >
+                {{ "HelpdeskGeneral__Button:Permissions" | localization }}
+              </button>
+              <button
+                mat-menu-item
+                (click)="deleteUser(row.id)"
+                *appPermission="'UserDelete'"
+              >
+                {{ "HelpdeskGeneral__Button:Delete" | localization }}
+              </button>
+            </mat-menu>
+          </div>
+        </ng-template>
+      </ngx-datatable-column>
+      <ngx-datatable-column
+        [name]="
+          'IdentityAccount__Users:Page:Table:Header:Username' | localization
+        "
+        prop="userName"
+      >
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          <p class="table-text">{{ row.userName }}</p>
+        </ng-template>
+      </ngx-datatable-column>
+      <ngx-datatable-column
+        [name]="'IdentityAccount__Users:Page:Table:Header:Email' | localization"
+        prop="email"
+      >
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          <p class="table-text">{{ row.email }}</p>
+        </ng-template>
+      </ngx-datatable-column>
+      <ngx-datatable-column
+        [name]="'IdentityAccount__Users:Page:Table:Header:Name' | localization"
+        prop="name"
+      >
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          <p class="table-text">{{ row.name }}</p>
+        </ng-template>
+      </ngx-datatable-column>
+      <ngx-datatable-column
+        [name]="
+          'IdentityAccount__Users:Page:Table:Header:Surname' | localization
+        "
+        prop="surname"
+      >
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          <p class="table-text">{{ row.surname }}</p>
+        </ng-template>
+      </ngx-datatable-column>
+      <ngx-datatable-column
+        [name]="'IdentityAccount__Users:Page:Table:Header:Phone' | localization"
+        prop="phone"
+      >
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          <p class="table-text">{{ row.phoneNumber }}</p>
+        </ng-template>
+      </ngx-datatable-column>
+      <ngx-datatable-column
+        [name]="
+          'IdentityAccount__Users:Page:Table:Header:Active' | localization
+        "
+        prop="active"
+      >
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          <mat-icon [style.color]="isUserActive(row) ? 'green' : 'red'">{{
+            isUserActive(row) ? "check" : "close"
+          }}</mat-icon>
+        </ng-template>
+      </ngx-datatable-column>
+      <ngx-datatable-column
+        [name]="
+          'IdentityAccount__Users:Page:Table:Header:AccountLockout'
+            | localization
+        "
+        prop="lockoutEnabled"
+      >
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          <mat-icon [style.color]="row.lockoutEnabled ? 'green' : 'red'">{{
+            row.lockoutEnabled ? "check" : "close"
+          }}</mat-icon>
+        </ng-template>
+      </ngx-datatable-column>
+      <ngx-datatable-column
+        [name]="
+          'IdentityAccount__Users:Page:Table:Header:EmailConfirmed'
+            | localization
+        "
+        prop="emailConfirmed"
+      >
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          <mat-icon [style.color]="row.emailConfirmed ? 'green' : 'red'">{{
+            row.emailConfirmed ? "check" : "close"
+          }}</mat-icon>
+        </ng-template>
+      </ngx-datatable-column>
+      <ngx-datatable-column
+        [name]="
+          'IdentityAccount__Users:Page:Table:Header:PhoneNumberConfirmed'
+            | localization
+        "
+        prop="phoneNumberConfirmed"
+      >
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          <mat-icon
+            [style.color]="row.phoneNumberConfirmed ? 'green' : 'red'"
+            >{{ row.phoneNumberConfirmed ? "check" : "close" }}</mat-icon
+          >
+        </ng-template>
+      </ngx-datatable-column>
+      <ngx-datatable-column
+        [name]="
+          'IdentityAccount__Users:Page:Table:Header:TwoFactorEnabled'
+            | localization
+        "
+        prop="twoFactorEnabled"
+      >
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          <mat-icon [style.color]="row.twoFactorEnabled ? 'green' : 'red'">{{
+            row.twoFactorEnabled ? "check" : "close"
+          }}</mat-icon>
+        </ng-template>
+      </ngx-datatable-column>
+      <ngx-datatable-column
+        [name]="
+          'IdentityAccount__Users:Page:Table:Header:AccessFailedCount'
+            | localization
+        "
+        prop="accessFailedCount"
+      >
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          <p class="table-text">{{ row.accessFailedCount }}</p>
+        </ng-template>
+      </ngx-datatable-column>
+    </ngx-datatable>
+  </section>
+  }
+</div>
+
+<ng-template #createUserModal>
+  <app-user-form
+    [currentUser]="currentUser()"
+    [overlayRef]="userOverlayRef"
+    (resetUsers)="ngOnInit()"
+  ></app-user-form>
+</ng-template>
+
+<!-- User Permission Modal-->
+
+<ng-template #userPermissionModal>
+  <app-permissions
+    [overlayRef]="userPermissionOverlayRef"
+    [providerId]="currentUser().id"
+    (resetUsers)="ngOnInit()"
+  ></app-permissions>
+</ng-template>
+
+}

@@ -1,0 +1,104 @@
+<div class="configure-authenticator">
+  <h1>{{ "IdentityAccount__Profile:Page:2FA:General:Header:With2FA" | localization }}</h1>
+  @if (authenticatorKey) {
+  <h2>{{ "IdentityAccount__Profile:Page:2FA:Configure:Header:Configure" | localization }}</h2>
+  <ul>
+    <h3>{{ "IdentityAccount__Profile:Page:2FA:Configure:Paragraph:Header" | localization }}</h3>
+    <li>
+      <p>
+        {{
+          "IdentityAccount__Profile:Page:2FA:Configure:Paragraph:DownloadAuthenticator"
+            | localization
+        }}
+      </p>
+      <p>
+        Microsoft Authenticator:
+        <a
+          class="app-link"
+          href="https://play.google.com/store/apps/details?id=com.azure.authenticator"
+          >Android</a
+        >,
+        <a
+          class="app-link"
+          href="https://apps.apple.com/us/app/microsoft-authenticator/id983156458"
+          >iOS</a
+        >.
+      </p>
+      <p>
+        Google Authenticator:
+        <a
+          class="app-link"
+          href="https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2&hl=en"
+          >Android</a
+        >,
+        <a
+          class="app-link"
+          href="https://apps.apple.com/us/app/google-authenticator/id388497605"
+        >
+          iOS</a
+        >.
+      </p>
+    </li>
+    <li>
+      <p>{{ "IdentityAccount__Profile:Page:2FA:Configure:Paragraph:EnterKey" | localization }}</p>
+      <p><span class="key">{{ authenticatorKey }}</span></p>
+      {{ "IdentityAccount__Profile:Page:2FA:Configure:Paragraph:ScanQR" | localization }}
+    </li>
+    <qrcode
+      [qrdata]="qrData"
+      [width]="300"
+      [errorCorrectionLevel]="'M'"
+    ></qrcode>
+    <li>
+      <p>
+        {{ "IdentityAccount__Profile:Page:2FA:Configure:Paragraph:EnterCode" | localization }}
+      </p>
+    </li>
+  </ul>
+  <div style="margin-top: 20px">
+    <form [formGroup]="twoFactorForm" (ngSubmit)="send()">
+      <mat-form-field appearance="outline">
+        <mat-label>{{
+          "IdentityAccount__Profile:Page:2FA:Configure:Button:EnterCode" | localization
+        }}</mat-label>
+        <input matInput placeholder="000000" formControlName="code" />
+        @if (code?.invalid) {
+        <mat-error>{{ getCodeErrorMessage() }}</mat-error>
+        }
+      </mat-form-field>
+      <button
+        mat-raised-button
+        color="primary"
+        type="submit"
+        [disabled]="twoFactorForm.invalid"
+      >
+        {{"General:Button:Save"| localization}}
+      </button>
+    </form>
+
+    @if(recoveryCodes()) {
+    <div class="recovery-codes-container">
+      <h1>{{ "IdentityAccount__Profile:Page:2FA:General:Header:RecoveryCodes" | localization }}</h1>
+      <div class="yellow-container">
+        <h2>{{ "General:Dialog:Header:Warning" | localization }}</h2>
+        <p>{{ "IdentityAccount__Profile:Page:2FA:General:Paragraph:SaveCodes" | localization }}</p>
+        <p>
+          {{ "IdentityAccount__Profile:Page:2FA:General:Paragraph:DontLose" | localization }}
+        </p>
+      </div>
+      <div class="codes-container">
+        @for (code of recoveryCodes(); track $index) {
+        <p class="code">{{ code }}</p>
+        }
+      </div>
+    </div>
+    }
+  </div>
+  } @else {
+  <div>
+    <h2 style="color: #f00; margin-top: 20px">
+      {{ "IdentityAccount__Profile:Page:2FA:Configure:Header:AuthKeyRequired" | localization }}
+    </h2>
+  </div>
+  }
+</div>

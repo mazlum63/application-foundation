@@ -1,0 +1,270 @@
+/* You can add global styles to this file, and also import other style files */
+@use "@angular/cdk/overlay-prebuilt.css";
+@use "@swimlane/ngx-datatable/index.scss";
+@use "@swimlane/ngx-datatable/themes/material.scss";
+@use "../node_modules/@swimlane/ngx-datatable/assets/icons.css";
+
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-bottom: 0 !important;
+}
+li {
+  list-style: none;
+}
+a {
+  text-decoration: none;
+}
+
+.global-center-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  max-height: 1000px;
+  .center-container {
+    max-width: 500px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 0 15px 5px rgba($color: #000000, $alpha: 0.1);
+  }
+}
+
+.yellow-container {
+  background-color: #ffe484;
+  padding: 10px 20px;
+  border-radius: 5px;
+}
+
+.administration-page {
+  .header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+
+    .header {
+      font-size: 30px;
+      font-weight: bold;
+      font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS",
+        sans-serif;
+    }
+
+    .add-button {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+}
+
+.table-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #fff;
+  padding-left: 10px;
+}
+
+.table-button {
+  background-color: #494cff;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px 10px 10px;
+}
+.table-text {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  margin-top: 0;
+}
+
+.mat-mdc-snack-bar-container {
+  --mat-mdc-snack-bar-button-color: #fff !important;
+  --mdc-snackbar-supporting-text-color: #fff !important;
+  button {
+    color: #fff !important;
+    background-color: rgba($color: #f3e99f, $alpha: 0.5) !important;
+    transition: all 0.2s linear;
+  }
+  button:hover {
+    color: #000000 !important;
+    background-color: #f3e99f !important;
+  }
+
+  &.info-panelType {
+    --mdc-snackbar-container-color: #1f6dff !important;
+  }
+
+  &.warning-panelType {
+    --mdc-snackbar-container-color: #ff971f !important;
+  }
+
+  &.success-panelType {
+    --mdc-snackbar-container-color: #00b300 !important;
+  }
+
+  &.error-panelType {
+    --mdc-snackbar-container-color: #ff0000 !important;
+  }
+}
+
+.datatable-row-wrapper {
+  border-bottom: 1px solid #a3a3a3;
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px;
+}
+.datatable-row-wrapper {
+  margin-top: 10px;
+}
+
+.datatable-header {
+  border-bottom: 1px solid #a3a3a3 !important;
+}
+.datatable-footer {
+  padding-left: 10px;
+  border: none !important;
+}
+
+.datatable-body-row,
+.datatable-row-center,
+.datatable-body-cell {
+  height: initial !important;
+}
+
+.custom-modal-container {
+  padding: 20px;
+  width: 700px;
+  display: flex;
+  flex-direction: column;
+  background-color: #fff;
+  border-radius: 10px;
+
+  .body {
+    margin-top: 10px;
+    max-height: 800px;
+    padding-top: 10px;
+    overflow: auto;
+    .input-field {
+      width: 100%;
+    }
+  }
+  .footer {
+    display: flex;
+    justify-content: end;
+    margin-top: 20px;
+    .button {
+      margin-left: 5px;
+    }
+  }
+}
+
+.permission-container {
+  border-top: 1px solid #3f51b5;
+  padding-bottom: 10px;
+
+  .mat-mdc-tab-header {
+    height: 100%;
+    max-height: 500px;
+    overflow: auto !important;
+    padding: 10px 10px 0 10px;
+    scrollbar-color: #ff4081;
+
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      box-shadow: inset 0 0 2px #ff4081;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba($color: #ff4081, $alpha: 0.7);
+      border-radius: 10px;
+    }
+  }
+  .mat-mdc-tab-labels {
+    flex-direction: column !important;
+    min-width: 250px;
+    overflow: auto;
+    align-items: start;
+    height: 100%;
+    padding-right: 10px;
+
+    .mdc-tab {
+      padding: 0 10px;
+      width: 100%;
+      justify-content: start;
+      border-radius: 10px !important;
+      &.mdc-tab--active,
+      &.mdc-tab-indicator--active {
+        background-color: rgba($color: #ff4081, $alpha: 0.1);
+      }
+
+      .mdc-tab__ripple::before {
+        border-radius: 10px;
+      }
+      .mat-ripple,
+      .mat-mdc-tab-ripple {
+        border-radius: 10px;
+      }
+      .mdc-tab-indicator__content--underline {
+        display: none;
+      }
+    }
+  }
+
+  .mat-mdc-tab-group-stretch-tabs {
+    flex-direction: row !important;
+  }
+
+  .mat-mdc-tab-body-wrapper {
+    max-height: 500px;
+    flex-grow: 1;
+    border-left: 1px solid #3f51b5;
+    padding: 10px 10px 0 10px;
+
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      box-shadow: inset 0 0 2px #ff4081;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba($color: #ff4081, $alpha: 0.7);
+      border-radius: 10px;
+    }
+
+    .mat-mdc-tab-body {
+      .mat-mdc-tab-body-content {
+        display: flex;
+        flex-direction: column;
+        min-height: 250px;
+      }
+    }
+  }
+}

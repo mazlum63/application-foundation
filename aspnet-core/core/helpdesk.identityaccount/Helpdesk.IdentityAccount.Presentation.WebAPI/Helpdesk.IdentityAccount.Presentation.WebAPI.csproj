@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNet.Mvc" Version="5.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\helpdesk.base\Helpdesk.Base.Presentation\Helpdesk.Base.Presentation.csproj" />
+    <ProjectReference Include="..\..\helpdesk.base\Helpdesk.Base.Shared\Helpdesk.Base.Shared.csproj" />
+    <ProjectReference Include="..\..\helpdesk.permissionsystem\Helpdesk.Permission.Contracts\Helpdesk.Permission.Contracts.csproj" />
+    <ProjectReference Include="..\Helpdesk.IdentityAccount.Application\Helpdesk.IdentityAccount.Application.csproj" />
+  </ItemGroup>
+
+</Project>

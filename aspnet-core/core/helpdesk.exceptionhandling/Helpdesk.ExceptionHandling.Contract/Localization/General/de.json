@@ -1,0 +1,6 @@
+{
+  "Default": "Während Ihrer Anfrage ist ein interner Fehler aufgetreten!",
+  "NotFound": "Nicht gefunden",
+  "InvalidRequest": "Ungültige Anfrage.",
+  "Concurrency": "Die von Ihnen übermittelten Daten wurden bereits von einem anderen Benutzer geändert. Verwerfen Sie Ihre Änderungen und versuchen Sie es erneut."
+}

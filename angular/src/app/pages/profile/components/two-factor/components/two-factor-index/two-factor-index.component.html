@@ -1,0 +1,71 @@
+@defer(when currentUser()){ @if(authenticatorKey){
+<div class="two-factor-page">
+  <h1>{{ "IdentityAccount__Profile:Page:2FA:General:Header:With2FA" | localization }}</h1>
+  @if(currentUser().twoFactorEnabled) { @if(recoveryCodesCount <= 0) {
+  <div class="recovery-code-error">
+    <strong>{{
+      "IdentityAccount__Profile:Page:2FA:Index:Paragraph:NoRecoveryCodes" | localization
+    }}</strong>
+    <p>
+      {{ "IdentityAccount__Profile:Page:2FA:Index:Paragraph:YouMustGenerate" | localization }}
+    </p>
+    <button class="button" mat-raised-button color="primary">
+      {{ "IdentityAccount__Profile:Page:2FA:Index:Button:Generate" | localization }}
+    </button>
+  </div>
+  }
+  <div>
+    <h2>{{ "IdentityAccount__Profile:Page:2FA:General:Header:With2FA" | localization }}</h2>
+    <div class="button-container">
+      <button
+        routerLink="disableAuthenticator"
+        class="button"
+        mat-raised-button
+        color="primary"
+      >
+        {{ "IdentityAccount__Profile:Page:2FA:General:Button:Disable" | localization }}
+      </button>
+      <button
+        routerLink="generateRecoveryCodes"
+        class="button"
+        mat-raised-button
+        color="primary"
+      >
+        {{ "IdentityAccount__Profile:Page:2FA:Index:Button:ResetRecoveryCodes" | localization }}
+      </button>
+    </div>
+  </div>
+  }
+  <div>
+    <h2>{{ "IdentityAccount__Profile:Page:2FA:Index:Header:AuthApp" | localization }}</h2>
+    <div class="button-container">
+      <button
+        routerLink="configureAuthenticator"
+        class="button"
+        mat-raised-button
+        color="primary"
+      >
+        {{ "IdentityAccount__Profile:Page:2FA:Index:Button:SetUpAuthenticatorApp" | localization }}
+      </button>
+      <button
+        routerLink="resetAuthenticator"
+        class="button"
+        mat-raised-button
+        color="primary"
+      >
+        {{ "IdentityAccount__Profile:Page:2FA:Index:Button:ResetAuthenticatorApp" | localization }}
+      </button>
+    </div>
+  </div>
+</div>
+} @else {
+<div>
+  <h2>{{ "IdentityAccount__Profile:Page:2FA:Index:Header:AuthApp" | localization }}</h2>
+  <p style="margin: 10px 0 !important">
+    {{ "IdentityAccount__Profile:Page:2FA:Index:Paragraph:SetUp" | localization }}
+  </p>
+  <button mat-raised-button color="primary" (click)="setUpAuthenticatorApp()">
+    {{ "IdentityAccount__Profile:Page:2FA:Index:Button:Create" | localization }}
+  </button>
+</div>
+} }

@@ -1,0 +1,5 @@
+{
+  "BEOnly:ResetPasswordConfirmation:Title": "Reset password confirmation",
+  "BEOnly:ResetPasswordConfirmation:Message": "Your password has been reset.",
+  "BEOnly:ResetPasswordConfirmation:Link": "Please click here to log in."
+}

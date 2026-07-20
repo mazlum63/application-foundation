@@ -1,0 +1,6 @@
+{
+  "BEOnly:ConfirmEmailChange:Title": "Confirm email change",
+  "BEOnly:ConfirmEmailChange:NotFound": "Unable to load user with ID '{0}'.",
+  "BEOnly:ConfirmEmailChange:Succeeded": "Thank you for confirming your email change.",
+  "BEOnly:ConfirmEmailChange:Error": "Error changing email."
+}

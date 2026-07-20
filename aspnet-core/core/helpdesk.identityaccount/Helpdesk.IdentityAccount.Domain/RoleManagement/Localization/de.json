@@ -1,0 +1,20 @@
+{
+  "Roles:Page:Header:Button:NewRole": "Neue Rolle",
+  "Roles:Page:Modal:Edit:Header": "Rolle Bearbeiten",
+  "Roles:Page:Modal:Edit:Paragraph": "Aktueller Rollenname",
+  "Roles:Page:Modal:Create:Header": "Rolle Erstellen",
+  "Roles:Page:Modal:General:Input:Label": "Neuer Rollenname",
+  "Roles:Page:Modal:General:Input:Placeholder": "Neuer Rollenname",
+  "Roles:Page:Table:Header:Name": "Name",
+  "Roles:Permission:Role": "Rollenverwaltung",
+  "Roles:Permission:Role:Create": "Rolle Erstellen",
+  "Roles:Permission:Role:Read": "Rolle Lesen",
+  "Roles:Permission:Role:Update": "Rolle Aktualisieren",
+  "Roles:Permission:Role:Delete": "Rolle Löschen",
+  "Roles:Error:UI:006001": "Rolle existiert bereits.",
+  "Roles:Error:UI:006002": "Erforderliche Rolle existiert nicht.",
+  "Roles:Error:UI:006003": "Erforderliche Rollen existieren nicht.",
+  "Roles:Info:UI:006001": "Rolle wurde erfolgreich erstellt.",
+  "Roles:Info:UI:006002": "Rolle wurde erfolgreich aktualisiert.",
+  "Roles:Info:UI:006003": "Rolle wurde erfolgreich gelöscht."
+}

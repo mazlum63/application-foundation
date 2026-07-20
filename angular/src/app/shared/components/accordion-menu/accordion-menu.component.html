@@ -1,0 +1,14 @@
+<div class="accordion-menu">
+    <button class="button" appAccordionMenu>
+      <ng-container *ngTemplateOutlet="headerTemplate"></ng-container>
+      <mat-icon class="side-icon arrow">
+        keyboard_arrow_down
+      </mat-icon>
+    </button>
+    <div class="menu">
+      <ul>
+        <ng-container *ngTemplateOutlet="containerTemplate"></ng-container>
+      </ul>
+    </div>
+  </div>
+  

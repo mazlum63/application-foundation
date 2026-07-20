@@ -1,0 +1,7 @@
+{
+  "BEOnly:ConfirmEmail:Title": "E-Mail bestätigen",
+  "BEOnly:ConfirmEmail:StatusMessage": "E-Mail bestätigen.",
+  "BEOnly:ConfirmEmail:NotFound": "Benutzer mit der ID '{0}' konnte nicht geladen werden.",
+  "BEOnly:ConfirmEmail:Succeeded": "Vielen Dank, dass Sie Ihre E-Mail bestätigt haben.",
+  "BEOnly:ConfirmEmail:Error": "Fehler beim Bestätigen Ihrer E-Mail."
+}

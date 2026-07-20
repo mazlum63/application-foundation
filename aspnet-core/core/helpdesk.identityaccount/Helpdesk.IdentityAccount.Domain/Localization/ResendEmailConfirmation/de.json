@@ -1,0 +1,7 @@
+{
+  "BEOnly:ResendEmailConfirmation:Title": "Bestätigungs-E-Mail erneut senden",
+  "BEOnly:ResendEmailConfirmation:Message": "Bestätigungs-E-Mail gesendet. Bitte überprüfen Sie Ihre E-Mails.",
+  "BEOnly:ResendEmailConfirmation:Form:Email:Label": "Geben Sie Ihre E-Mail-Adresse ein.",
+  "BEOnly:ResendEmailConfirmation:Form:Email:Placeholder": "name@example.com",
+  "BEOnly:ResendEmailConfirmation:Button": "Erneut senden"
+}

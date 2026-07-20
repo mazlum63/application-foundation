@@ -1,0 +1,65 @@
+$side-menu-icon-color: #d40083;
+$side-btn-bgDark: #1d1d1d;
+$side-btn-bgLight: rgba(
+  $color: #fff,
+  $alpha: 0.2,
+);
+$text-color: #ccc;
+$transition: all 0.2s linear;
+
+.accordion-menu {
+  background-color: $side-btn-bgDark;
+  width: 100%;
+  .button {
+    width: 100%;
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    padding: 10px;
+    color: $text-color;
+    margin-bottom: 1px;
+    background-color: $side-btn-bgDark;
+    border: none;
+    cursor: pointer;
+    transition: $transition;
+
+    .arrow {
+      margin-left: auto;
+      color: $text-color;
+      transition: $transition;
+    }
+
+    &.button-active {
+      background-color: $side-btn-bgLight;
+      .arrow {
+        transform: rotate(180deg);
+        color: $side-menu-icon-color;
+      }
+    }
+
+    &:hover {
+      background-color: $side-btn-bgLight;
+      .arrow {
+        color: $side-menu-icon-color;
+      }
+    }
+  }
+
+  .menu {
+    max-height: 0px;
+    display: block;
+    overflow: hidden;
+    transition: transition;
+    color: $text-color;
+
+    ul {
+      padding: 0;
+      margin: 0;
+    }
+
+    &.opened {
+      max-height: initial;
+      transition: transition;
+    }
+  }
+}

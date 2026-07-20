@@ -1,0 +1,17 @@
+{
+  "Home:Header": "Startseite",
+  "Permissions:Header": "Berechtigungen",
+  "Table:Header:Actions": "Aktionen",
+  "Table:Footer": "Gesamt",
+  "Dialog:Header:Info": "Info",
+  "Dialog:Header:Success": "Erfolg",
+  "Dialog:Header:Warning": "Warnung",
+  "Dialog:Header:Error": "Fehler",
+  "Dialog:Message:AreYouSure": "Sind Sie sicher?",
+  "Dialog:Message:NoChange": "Keine Änderung festgestellt",
+  "Dialog:Message:RequiredInfoNotComplete": "Erforderliche Informationen nicht vollständig.",
+  "Info:Message:Success": "Vorgang wurde erfolgreich abgeschlossen.",
+  "Tester": "Lokalisierungstest",
+  "Tester:NumberParameter": "Lokalisierungstest mit nummerierten Parametern. Erster: {0}, Zweiter: {1}",
+  "Tester:CustomParameter": "Lokalisierungstest mit benannten Parametern. Erster: {first}, Zweiter: {second}"
+}

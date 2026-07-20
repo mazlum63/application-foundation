@@ -1,0 +1,9 @@
+{
+  "BEOnly:ExternalLogin:Title": "Registrieren",
+  "BEOnly:ExternalLogin:AssociateYourAccount": "Verknüpfen Sie Ihr {0}-Konto.",
+  "BEOnly:ExternalLogin:Message": "Sie haben sich erfolgreich mit {0} authentifiziert. Bitte geben Sie unten eine E-Mail-Adresse für diese Website ein und klicken Sie auf 'Registrieren', um den Anmeldevorgang abzuschließen.",
+  "BEOnly:ExternalLogin:Form:Email:Placeholder": "Bitte geben Sie Ihre E-Mail-Adresse ein.",
+  "BEOnly:ExternalLogin:Error:ExternalProvider": "Fehler vom externen Anbieter: {0}",
+  "BEOnly:ExternalLogin:Error:LoginInfo": "Fehler beim Laden der externen Anmeldeinformationen.",
+  "BEOnly:ExternalLogin:Error:LoginInfoConfirm": "Fehler beim Laden der externen Anmeldeinformationen während der Bestätigung."
+}

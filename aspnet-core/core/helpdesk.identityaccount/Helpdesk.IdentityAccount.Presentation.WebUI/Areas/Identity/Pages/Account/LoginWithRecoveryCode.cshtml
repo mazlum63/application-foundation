@@ -1,0 +1,23 @@
+﻿@page
+@model LoginWithRecoveryCodeModel
+@{
+    ViewData["Title"] = Model.localizer["IdentityAccount__BEOnly:LoginWithRecoveryCode:Title"];
+}
+
+<div class="page-container">
+    <section class="shadow rounded-2 p-4" style="width: 100%; max-width: 600px">
+        <h1>@ViewData["Title"]</h1>
+        <p class="fs-5">
+            @Model.localizer["IdentityAccount__BEOnly:LoginWithRecoveryCode:Message"]
+        </p>
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+            <div class="form-floating mb-3">
+                <input asp-for="Input.RecoveryCode" class="form-control" autocomplete="off" placeholder="@Model.localizer["IdentityAccount__BEOnly:LoginWithRecoveryCode:Form:Code:Placeholder"]" />
+                <label asp-for="Input.RecoveryCode" class="form-label">@Model.localizer["IdentityAccount__BEOnly:LoginWithRecoveryCode:Form:Code:Label"]</label>
+                <span asp-validation-for="Input.RecoveryCode" class="text-danger"></span>
+            </div>
+            <button type="submit" class="w-100 btn text-white" style="background-color: #3f51b5;">@Model.localizer["HelpdeskGeneral__Button:Login"]</button>
+        </form>
+    </section>
+</div>

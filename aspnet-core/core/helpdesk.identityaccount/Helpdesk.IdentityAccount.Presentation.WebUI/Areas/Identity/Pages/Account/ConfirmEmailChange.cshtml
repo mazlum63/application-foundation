@@ -1,0 +1,12 @@
+﻿@page
+@model ConfirmEmailChangeModel
+@{
+    ViewData["Title"] = Model.localizer["IdentityAccount__BEOnly:ConfirmEmailChange:Title"];
+}
+
+<div class="page-container">
+    <div class="shadow p-5 text-center rounded-3">
+        <h1>@ViewData["Title"]</h1>
+        <partial name="_StatusMessage" model="Model.StatusMessage" />
+    </div>
+</div>

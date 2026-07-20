@@ -1,0 +1,14 @@
+{
+  "Button:Ok": "Ok",
+  "Button:Cancel": "Cancel",
+  "Button:Save": "Save",
+  "Button:Create": "Create",
+  "Button:Edit": "Edit",
+  "Button:Delete": "Delete",
+  "Button:Login": "Login",
+  "Button:Register": "Register",
+  "Button:Logout": "Logout",
+  "Button:Actions": "Actions",
+  "Button:Permissions": "Permissions",
+  "Button:EditProfile": "Edit Profile"
+}

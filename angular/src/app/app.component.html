@@ -1,0 +1,72 @@
+@defer(when configuration.isAppConfigured){
+<mat-drawer-container class="side-menu-container">
+  <mat-drawer class="side-menu" mode="side" [(opened)]="opened">
+    <div class="navbar-brand">
+      <a class="navbar-brand-link" routerLink="/">
+        <img src="../assets/logo.png" alt="ticks-logo" />
+      </a>
+      @if(opened){
+      <button
+        [style.color]="'#ccc'"
+        class="side-toggle-btn2"
+        (click)="openMenu()"
+        mat-icon-button
+      >
+        <mat-icon>close</mat-icon>
+      </button>
+      }
+    </div>
+    <div class="list-container">
+      <ul style="padding: 0">
+        <li *appPermission="'UserRead'">
+          <app-admin-menu></app-admin-menu>
+        </li>
+        @for (link of singleRoutes; track $index) {
+        <li class="side-list" *appPermission="link.data['requiredPolicy']">
+          <a
+            [routerLink]="link.path"
+            routerLinkActive="active-link"
+            class="side-link"
+          >
+            <mat-icon menuIcon style="margin-right: 10px">{{
+              link.data["icon"]
+            }}</mat-icon>
+            <span>{{ link.data["localizedTitle"] | localization }}</span>
+          </a>
+        </li>
+        }
+      </ul>
+    </div>
+  </mat-drawer>
+  <mat-drawer-content>
+    @if(!opened){
+    <button
+      class="side-toggle-btn"
+      (click)="openMenu()"
+      mat-icon-button
+      color="primary"
+    >
+      <mat-icon>menu</mat-icon>
+    </button>
+    }
+    <app-navbar />
+    <div class="router-container">
+      @defer () {
+      <router-outlet />
+      }
+    </div>
+    <app-footer />
+  </mat-drawer-content>
+</mat-drawer-container>
+}@loading() {
+<div
+  style="
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  "
+>
+  <mat-spinner></mat-spinner>
+</div>
+}@placeholder {}

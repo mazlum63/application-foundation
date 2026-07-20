@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net9.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\helpdesk.base\Helpdesk.Base.Application\Helpdesk.Base.Application.csproj" />
+		<ProjectReference Include="..\..\helpdesk.base\Helpdesk.Base.Shared\Helpdesk.Base.Shared.csproj" />
+		<ProjectReference Include="..\..\helpdesk.exceptionhandling\Helpdesk.ExceptionHandling.Contract\Helpdesk.ExceptionHandling.Contract.csproj" />
+		<ProjectReference Include="..\Helpdesk.JsonLocalization.Contract\Helpdesk.JsonLocalization.Contract.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.AspNetCore.Localization" Version="2.3.0" />
+	</ItemGroup>
+
+</Project>

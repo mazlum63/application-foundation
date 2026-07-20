@@ -1,0 +1,147 @@
+<div class="administration-page">
+  <section class="header-container">
+    <h1 class="header">{{ "IdentityAccount__Administration:General:Roles" | localization }}</h1>
+    <button
+      mat-flat-button
+      color="primary"
+      class="add-button"
+      (click)="createRole()"
+      *appPermission="'RoleCreate'"
+    >
+      <mat-icon class="side-icon">add</mat-icon>
+      <span>{{ "IdentityAccount__Roles:Page:Header:Button:NewRole" | localization }}</span>
+    </button>
+  </section>
+  @if(roles) {
+  <section class="roles-container">
+    <ngx-datatable
+      class="material"
+      [rows]="roles()"
+      [columnMode]="columnMode.force"
+      [headerHeight]="40"
+      [footerHeight]="50"
+      [rowHeight]="40"
+      style="border-radius: 10px; padding: 10px"
+    >
+      <ngx-datatable-column
+        [name]="'HelpdeskGeneral__Table:Header:Actions' | localization"
+        [sortable]="false"
+        [maxWidth]="300"
+      >
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          <div>
+            <button class="table-button" [matMenuTriggerFor]="menu">
+              <mat-icon style="font-size: 14px; height: initial"
+                >settings</mat-icon
+              >
+              <span>{{ "HelpdeskGeneral__Button:Actions" | localization }}</span>
+            </button>
+            <mat-menu #menu="matMenu">
+              <button
+                mat-menu-item
+                (click)="editRole(row)"
+                *appPermission="'RoleEdit'"
+              >
+                {{ "HelpdeskGeneral__Button:Edit" | localization }}
+              </button>
+              <button
+                mat-menu-item
+                (click)="editRolePermission(row)"
+                *appPermission="'RoleEdit'"
+              >
+                {{ "HelpdeskGeneral__Button:Permissions" | localization }}
+              </button>
+              <button
+                mat-menu-item
+                (click)="deleteRole(row.id)"
+                *appPermission="'RoleDelete'"
+              >
+                {{ "HelpdeskGeneral__Button:Delete" | localization }}
+              </button>
+            </mat-menu>
+          </div>
+        </ng-template>
+      </ngx-datatable-column>
+      <ngx-datatable-column
+        [name]="'IdentityAccount__Roles:Page:Table:Header:Name' | localization"
+        prop="name"
+      >
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          <p class="table-text">{{ row.name }}</p>
+        </ng-template>
+      </ngx-datatable-column>
+      <ngx-datatable-footer>
+        <ng-template ngx-datatable-footer-template let-rowCount="rowCount">
+          <div style="padding-left: 10px">
+            {{ rowCount }} {{ "HelpdeskGeneral__Table:Footer" | localization }}
+          </div>
+        </ng-template>
+      </ngx-datatable-footer>
+    </ngx-datatable>
+  </section>
+  }
+</div>
+
+<!-- Role Modal -->
+<ng-template #roleModal>
+  <div>
+    <div class="custom-modal-container">
+      <div class="header">
+        @if (currentRole()) {
+        <h2 style="font-weight: 500">
+          {{ "IdentityAccount__Roles:Page:Modal:Edit:Header" | localization }}
+        </h2>
+        <h3 style="font-weight: normal">
+          {{ "IdentityAccount__Roles:Page:Modal:Edit:Paragraph" | localization }}:
+          <strong>{{ currentRole()?.name }}</strong>
+        </h3>
+        } @else {
+        <h2 style="font-weight: 500">
+          {{ "IdentityAccount__Roles:Page:Modal:Create:Header" | localization }}
+        </h2>
+        }
+      </div>
+      <div class="body">
+        <mat-form-field appearance="outline" style="width: 100%">
+          <mat-label>{{
+            "IdentityAccount__Roles:Page:Modal:General:Input:Label" | localization
+          }}</mat-label>
+          <input
+            matInput
+            [placeholder]="'IdentityAccount__Roles:Page:Modal:General:Input:Placeholder' | localization"
+            type="text"
+            [(ngModel)]="rolename"
+            required
+          />
+        </mat-form-field>
+      </div>
+      <div class="footer">
+        <button
+          class="button"
+          mat-flat-button
+          color="accent"
+          (click)="closeRoleModal()"
+        >
+          {{ "HelpdeskGeneral__Button:Cancel" | localization }}
+        </button>
+        <button
+          class="button"
+          mat-flat-button
+          color="primary"
+          (click)="save()"
+          [disabled]="rolename === ''"
+        >
+          {{ "HelpdeskGeneral__Button:Save" | localization }}
+        </button>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+<!-- Role Permission Modal-->
+<ng-template #rolePermissionModal>
+  <app-permissions
+    [overlayRef]="rolePermissionOverlayRef"
+    [providerId]="currentRole()?.id"
+  ></app-permissions>
+</ng-template>

@@ -1,0 +1,42 @@
+@defer(when currentUser()){
+<div class="change-email-container">
+  <h1>{{ "IdentityAccount__Profile:Page:Email:Header" | localization }}</h1>
+  <form (ngSubmit)="change()" class="form">
+    <mat-form-field appearance="outline" style="margin-top: 1rem">
+      <mat-label>{{
+        "IdentityAccount__Profile:Page:Email:Form:CurrentEmail:Label" | localization
+      }}</mat-label>
+      <input
+        matInput
+        [placeholder]="'HelpdeskGeneral__Form:Email:Placeholder' | localization"
+        type="email"
+        [value]="currentUser()?.email"
+        disabled
+      />
+    </mat-form-field>
+    <mat-form-field appearance="outline" style="margin-top: 1rem">
+      <mat-label>{{
+        "IdentityAccount__Profile:Page:Email:Form:NewEmail:Label" | localization
+      }}</mat-label>
+      <input
+        matInput
+        [placeholder]="'HelpdeskGeneral__Form:Email:Placeholder' | localization"
+        type="email"
+        [formControl]="newEmail"
+      />
+      <mat-error>
+        {{ getEmailErrorMessage() | localization }}
+      </mat-error>
+    </mat-form-field>
+    <button
+      mat-raised-button
+      color="primary"
+      type="submit"
+      style="margin-top: 10px"
+      [disabled]="newEmail.invalid"
+    >
+      {{ "HelpdeskGeneral__Button:Save" | localization }}
+    </button>
+  </form>
+</div>
+}

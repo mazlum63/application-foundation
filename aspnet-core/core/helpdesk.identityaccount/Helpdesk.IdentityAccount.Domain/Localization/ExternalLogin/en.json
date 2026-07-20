@@ -1,0 +1,9 @@
+{
+  "BEOnly:ExternalLogin:Title": "Register",
+  "BEOnly:ExternalLogin:AssociateYourAccount": "Associate your {0} account.",
+  "BEOnly:ExternalLogin:Message": "You've successfully authenticated with {0}. Please enter an email address for this site below and click the Register button to finish logging in.",
+  "BEOnly:ExternalLogin:Form:Email:Placeholder": "Please enter your email.",
+  "BEOnly:ExternalLogin:Error:ExternalProvider": "Error from external provider: {0}",
+  "BEOnly:ExternalLogin:Error:LoginInfo": "Error loading external login information.",
+  "BEOnly:ExternalLogin:Error:LoginInfoConfirm": "Error loading external login information during confirmation."
+}

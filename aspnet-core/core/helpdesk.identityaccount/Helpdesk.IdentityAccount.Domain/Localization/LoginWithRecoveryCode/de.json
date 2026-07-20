@@ -1,0 +1,7 @@
+{
+  "BEOnly:LoginWithRecoveryCode:Title": "Wiederherstellungscode verifizieren",
+  "BEOnly:LoginWithRecoveryCode:Message": "Sie haben die Anmeldung mit einem Wiederherstellungscode angefordert. Diese Anmeldung wird nicht gespeichert, bis Sie bei der Anmeldung einen Authentifizierungscode eingeben oder die Zwei-Faktor-Authentifizierung deaktivieren und sich erneut anmelden.",
+  "BEOnly:LoginWithRecoveryCode:Form:Code:Label": "Wiederherstellungscode",
+  "BEOnly:LoginWithRecoveryCode:Form:Code:Placeholder": "Wiederherstellungscode",
+  "BEOnly:LoginWithRecoveryCode:Error:InvalidCode": "Ungültiger Wiederherstellungscode."
+}

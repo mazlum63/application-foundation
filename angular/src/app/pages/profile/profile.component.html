@@ -1,0 +1,19 @@
+<div class="profile-container">
+  <div opened class="profile-side">
+    <ul class="profile-navbar">
+      @for (route of profileRoutes[0].children; track $index) { @if($index > 0){
+      <li class="profile-list">
+        <a
+          class="profile-link"
+          [routerLink]="route.path"
+          routerLinkActive="active-link"
+          >{{ route?.data?.localizedTitle | localization }}</a
+        >
+      </li>
+      } }
+    </ul>
+  </div>
+  <div class="profile-main">
+    <router-outlet></router-outlet>
+  </div>
+</div>

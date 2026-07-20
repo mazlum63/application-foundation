@@ -1,0 +1,17 @@
+.home-page {
+    padding: 2rem;
+    .login-container {
+      display: flex;
+      justify-content: center;
+      .home-login-btn {
+        padding: 0.5rem 2rem;
+        background-color: rgb(31, 46, 255);
+        color: #fff;
+        border-radius: 5px;
+        display: flex;
+        align-items: center;
+        border: none;
+      }
+    }
+  }
+  

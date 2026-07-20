@@ -1,0 +1,12 @@
+<div class="home-page">
+  @if (currentUser()) {
+  <div></div>
+  } @else {
+  <div class="login-container">
+    <button class="home-login-btn" (click)="login()">
+      <mat-icon>login</mat-icon>
+      <span style="margin-left: 0.5rem">{{"HelpdeskGeneral__Button:Login"| localization}}</span>
+    </button>
+  </div>
+  }
+</div>

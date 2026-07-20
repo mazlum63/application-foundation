@@ -1,0 +1,20 @@
+﻿@page
+@model ResendEmailConfirmationModel
+@{
+    ViewData["Title"] = Model.localizer["IdentityAccount__BEOnly:ResendEmailConfirmation:Title"];
+}
+
+<div class="page-container">
+    <section class="shadow rounded-2 p-4" style="width: 100%; max-width: 600px">
+        <h1>@ViewData["Title"]</h1>
+        <form method="post">
+            <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+            <div class="form-floating my-3">
+                <input asp-for="Input.Email" class="form-control" aria-required="true" placeholder="@Model.localizer["IdentityAccount__BEOnly:ResendEmailConfirmation:Form:Email:Placeholder"]" />
+                <label asp-for="Input.Email" class="form-label">@Model.localizer["IdentityAccount__BEOnly:ResendEmailConfirmation:Form:Email:Label"]</label>
+                <span asp-validation-for="Input.Email" class="text-danger"></span>
+            </div>
+            <button type="submit" class="w-100 btn text-white" style="background-color: #3f51b5;">@Model.localizer["IdentityAccount__BEOnly:ResendEmailConfirmation:Button"]</button>
+        </form>
+    </section>
+</div>

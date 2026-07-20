@@ -1,0 +1,40 @@
+$size: 100px;
+.dialog-handler {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+
+  .dialog-icon {
+    width: $size;
+    height: $size;
+    font-size: 100px;
+
+    &.error {
+      color: #bb003f;
+    }
+    &.info {
+      color: #1f6dff;
+    }
+    &.warning {
+      color: #ff971f;
+    }
+    &.success {
+      color: #00b300;
+    }
+  }
+
+  .code {
+    font-size: 2rem;
+    font-weight: 500;
+  }
+  .message {
+    font-size: 1rem;
+  }
+  .details {
+    font-size: 0.9rem;
+    font-weight: 200;
+  }
+}

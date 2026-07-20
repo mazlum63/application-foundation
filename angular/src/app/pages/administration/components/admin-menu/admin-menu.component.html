@@ -1,0 +1,46 @@
+<app-accordion-menu>
+  <ng-template #header>
+    <mat-icon menuIcon>admin_panel_settings</mat-icon>
+    <span style="margin-left: 10px">{{
+      "IdentityAccount__Administration:SideMenu" | localization
+    }}</span>
+  </ng-template>
+  <ng-template #menu>
+    <li appListItem>
+      <app-accordion-menu>
+        <ng-template #header>
+          <mat-icon menuIcon style="padding-left: 20px"
+            >manage_accounts</mat-icon
+          >
+          <span style="margin-left: 10px">{{
+            "IdentityAccount__Administration:SideMenu:IdentityManagement" | localization
+          }}</span>
+        </ng-template>
+        <ng-template #menu>
+          <li appListItem>
+            <a
+              class="side-link"
+              routerLink="administration/roles"
+              routerLinkActive="active-link"
+            >
+              <span class="link-text" style="padding-left: 20px">{{
+                "IdentityAccount__Administration:General:Roles" | localization
+              }}</span>
+            </a>
+          </li>
+          <li appListItem>
+            <a
+              class="side-link"
+              routerLink="administration/users"
+              routerLinkActive="active-link"
+            >
+              <span class="link-text" style="padding-left: 20px">{{
+                "IdentityAccount__Administration:General:Users" | localization
+              }}</span>
+            </a>
+          </li>
+        </ng-template>
+      </app-accordion-menu>
+    </li>
+  </ng-template>
+</app-accordion-menu>

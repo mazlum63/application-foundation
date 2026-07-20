@@ -1,0 +1,87 @@
+$side-menu-icon-color: #d40083;
+
+.side-menu-container {
+  min-height: 100vh;
+
+  .side-menu {
+    background-color: #1d1d1d;
+    position: fixed;
+    top: 0;
+    .navbar-brand {
+      background-color: #1d1d1d;
+      padding: 1rem;
+
+      .navbar-brand-link {
+        padding: 10px;
+        
+        img {
+          max-width: 200px;
+        }
+      }
+    }
+
+    .list-container {
+      .side-list {
+        transition: all 0.2s linear;
+
+        .side-link {
+          display: flex;
+          justify-content: start;
+          align-items: center;
+          padding: 10px;
+          color: #ccc;
+          margin-bottom: 1px;
+          cursor: pointer;
+          font-size: 14px;
+
+          .side-icon {
+            transition: all 0.2s linear;
+          }
+
+          .link-text {
+            margin-left: 20px;
+          }
+        }
+        .active-link {
+          background-color: rgba($color: #fff, $alpha: 0.1);
+          color: #fff;
+
+          .side-icon {
+            color: $side-menu-icon-color;
+          }
+        }
+      }
+      .side-list:hover {
+        background-color: rgba($color: #fff, $alpha: 0.1);
+
+        .side-link {
+          color: #fff;
+
+          .side-icon {
+            color: $side-menu-icon-color;
+          }
+        }
+      }
+    }
+  }
+
+  .router-container {
+    border-radius: 1rem;
+    box-shadow: 0 0 10px 10px rgba($color: #000000, $alpha: 0.1);
+    margin: 20px;
+    min-height: 1000px;
+    padding: 20px;
+  }
+
+  .side-toggle-btn {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  
+  .side-toggle-btn2 {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+  }
+}

@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="OpenIddict.AspNetCore" Version="5.8.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\core\helpdesk.core\Helpdesk.Core.Domain\Helpdesk.Core.Domain.csproj" />
+    <ProjectReference Include="..\Helpdesk.Domain.Shared\Helpdesk.Domain.Shared.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,56 @@
+<div class="personal-data-page">
+  <div class="personal-data-container">
+    <h1>{{"IdentityAccount__Profile:Page:PersonalData:Header"| localization}}</h1>
+    <p>{{"IdentityAccount__Profile:Page:PersonalData:Paragraph"| localization}}
+    </p>
+    <a
+      download="Personal-Data.json"
+      style="margin-top: 10px"
+      [href]="userHref"
+      mat-raised-button
+      color="primary"
+    >
+      {{"IdentityAccount__Profile:Page:PersonalData:Button:Download"| localization}}
+    </a>
+    @if (!isDeleteOpen) {
+    <button
+      style="margin-top: 5px"
+      routerLink="generateRecoveryCodes"
+      mat-raised-button
+      color="warn"
+      (click)="openDeleteForm()"
+    >
+    {{"HelpdeskGeneral__Button:Delete"| localization}}
+    </button>
+    } @else {
+    <div class="delete-container">
+      <h1>{{"IdentityAccount__Profile:Page:PersonalData:Warning:Header"| localization}}</h1>
+      <div style="margin-bottom: 10px" class="yellow-container">
+        <h2 style="color: #f00">{{"IdentityAccount__Profile:Page:PersonalData:Warning:Paragraph"| localization}} </h2>
+      </div>
+      <form [formGroup]="deletePersonForm" (ngSubmit)="deletePerson()">
+        <mat-form-field appearance="outline">
+          <mat-label>{{"IdentityAccount__Profile:Page:PersonalData:Warning:Input:Label"| localization}}</mat-label>
+          <input
+            matInput
+            [placeholder]="'HelpdeskGeneral__Form:Password:Placeholder'| localization"
+            type="password"
+            formControlName="password"
+          />
+          @if (password?.invalid) {
+          <mat-error>{{ getPasswordErrorMessage() | localization}}</mat-error>
+          }
+        </mat-form-field>
+        <button
+          mat-raised-button
+          color="warn"
+          type="submit"
+          [disabled]="password.invalid"
+        >
+        {{"HelpdeskGeneral__Button:Delete"| localization}}
+        </button>
+      </form>
+    </div>
+    }
+  </div>
+</div>

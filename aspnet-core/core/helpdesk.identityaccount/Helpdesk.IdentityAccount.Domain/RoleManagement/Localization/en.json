@@ -1,0 +1,20 @@
+{
+  "Roles:Page:Header:Button:NewRole": "New Role",
+  "Roles:Page:Modal:Edit:Header": "Edit Role",
+  "Roles:Page:Modal:Edit:Paragraph": "Current Role Name",
+  "Roles:Page:Modal:Create:Header": "Create Role",
+  "Roles:Page:Modal:General:Input:Label": "New Role Name",
+  "Roles:Page:Modal:General:Input:Placeholder": "New Role Name",
+  "Roles:Page:Table:Header:Name": "Name",
+  "Roles:Permission:Role": "Role Management",
+  "Roles:Permission:Role:Create": "Role Create",
+  "Roles:Permission:Role:Read": "Role Read",
+  "Roles:Permission:Role:Update": "Role Update",
+  "Roles:Permission:Role:Delete": "Role Delete",
+  "Roles:Error:UI:006001": "Role already exist.",
+  "Roles:Error:UI:006002": "Required Role is not exist.",
+  "Roles:Error:UI:006003": "Required Roles are not exist.",
+  "Roles:Info:UI:006001": "Role successfully created.",
+  "Roles:Info:UI:006002": "Role successfully updated.",
+  "Roles:Info:UI:006003": "Role successfully deleted."
+}

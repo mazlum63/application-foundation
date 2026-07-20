@@ -1,0 +1,23 @@
+<div>
+  <h1>{{ "IdentityAccount__Profile:Page:2FA:Disable:Header" | localization }}</h1>
+  <div class="yellow-container">
+    <h2 style="font-size: 14">
+      {{ "IdentityAccount__Profile:Page:2FA:Disable:Header:Sub" | localization }}
+    </h2>
+    <p style="font-size: 16px">
+      {{ "IdentityAccount__Profile:Page:2FA:Disable:Paragraph" | localization }}
+    </p>
+
+    <a routerLink="../resetAuthenticator" class="link">{{
+      "IdentityAccount__Profile:Page:2FA:ResetAuthenticator:Header" | localization
+    }}</a>
+  </div>
+  <button
+    style="margin-top: 10px"
+    mat-raised-button
+    color="warn"
+    (click)="disable()"
+  >
+    {{ "IdentityAccount__Profile:Page:2FA:General:Button:Disable" | localization }}
+  </button>
+</div>

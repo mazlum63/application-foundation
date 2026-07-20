@@ -1,0 +1,17 @@
+{
+  "Home:Header": "Home",
+  "Permissions:Header": "Permissions",
+  "Table:Header:Actions": "Actions",
+  "Table:Footer": "Total",
+  "Dialog:Header:Info": "Info",
+  "Dialog:Header:Success": "Success",
+  "Dialog:Header:Warning": "Warning",
+  "Dialog:Header:Error": "Error",
+  "Dialog:Message:AreYouSure": "Are you sure?",
+  "Dialog:Message:NoChange": "No Change Detected",
+  "Dialog:Message:RequiredInfoNotComplete": "Required informations not complete.",
+  "Info:Message:Success": "The task has been completed successfully.",
+  "Tester": "Localization Test",
+  "Tester:NumberParameter": "Localization test with numbered parameters. First: {0}, Second: {1}",
+  "Tester:CustomParameter": "Localization test with named parameters. First: {first}, Second: {second}"
+}

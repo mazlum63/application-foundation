@@ -1,0 +1,7 @@
+{
+  "BEOnly:ResendEmailConfirmation:Title": "Resend email confirmation",
+  "BEOnly:ResendEmailConfirmation:Message": "Verification email sent. Please check your email.",
+  "BEOnly:ResendEmailConfirmation:Form:Email:Label": "Enter your email.",
+  "BEOnly:ResendEmailConfirmation:Form:Email:Placeholder": "name@example.com",
+  "BEOnly:ResendEmailConfirmation:Button": "Resend"
+}

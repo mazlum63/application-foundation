@@ -1,0 +1,21 @@
+{
+  "Form:Name:Label": "Name",
+  "Form:Name:Placeholder": "Name",
+  "Form:Surname:Label": "Nachname",
+  "Form:Surname:Placeholder": "Nachname",
+  "Form:Username:Label": "Benutzername",
+  "Form:Username:Placeholder": "Benutzername",
+  "Form:Email:Label": "E-Mail",
+  "Form:Email:Placeholder": "benutzer@example.com",
+  "Form:Password:Label": "Passwort",
+  "Form:Password:Placeholder": "Passwort",
+  "Form:ConfirmPassword:Label": "Passwort bestätigen",
+  "Form:ConfirmPassword:Placeholder": "Passwort bestätigen",
+  "Form:Password:Hint": "Erforderlich: 1-9, a-z, A-Z und eines von (- _ . % # *)",
+  "Form:Phone:Label": "Telefonnummer",
+  "Form:Phone:Placeholder": "Telefonnummer",
+  "Form:Error:Required": "Erforderlich!",
+  "Form:Error:Invalid": "Ungültig!",
+  "Form:Error:NotValidPassword": "Kein gültiges Passwort.",
+  "Form:Error:ConfirmPassword": "Bitte bestätigen Sie das Passwort!"
+}

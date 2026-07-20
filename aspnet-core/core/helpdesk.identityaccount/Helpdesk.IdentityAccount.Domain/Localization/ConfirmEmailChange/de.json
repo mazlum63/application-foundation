@@ -1,0 +1,6 @@
+{
+  "BEOnly:ConfirmEmailChange:Title": "E-Mail-Änderung bestätigen",
+  "BEOnly:ConfirmEmailChange:NotFound": "Benutzer mit der ID '{0}' konnte nicht geladen werden.",
+  "BEOnly:ConfirmEmailChange:Succeeded": "Vielen Dank, dass Sie Ihre E-Mail-Änderung BEOnlystätigt haBEOnlyn.",
+  "BEOnly:ConfirmEmailChange:Error": "Fehler beim Ändern der E-Mail."
+}

@@ -1,0 +1,31 @@
+<div class="navbar-container">
+  <div class="navbar-left">
+    <mat-icon>{{ titleIcon }}</mat-icon>
+    <p style="margin-left: 0.5rem">{{ localizedTitle | localization }}</p>
+  </div>
+  <div class="navbar-right">
+    <button mat-button [matMenuTriggerFor]="beforeMenu">
+      <mat-icon class="navbar-icon language">language</mat-icon>
+      {{ getCurrentCulture() | uppercase }}
+    </button>
+    <mat-menu #beforeMenu="matMenu" xPosition="before">
+      <button mat-menu-item (click)="changeCulture('en')">English</button>
+      <button mat-menu-item (click)="changeCulture('de')">Deutsch</button>
+      <button mat-menu-item (click)="changeCulture('fr')">Français</button>
+    </mat-menu>
+    @if (currentUser()?.userName) {
+    <button mat-button [matMenuTriggerFor]="beforeMenu">
+      <mat-icon class="navbar-icon">account_circle</mat-icon>
+      {{ currentUser()?.userName }}
+    </button>
+    <mat-menu #beforeMenu="matMenu" xPosition="before">
+      <a mat-menu-item routerLink="profile">{{
+        "HelpdeskGeneral__Button:EditProfile" | localization
+      }}</a>
+      <button mat-menu-item (click)="logout()">
+        {{ "HelpdeskGeneral__Button:Logout" | localization }}
+      </button>
+    </mat-menu>
+    }
+  </div>
+</div>

@@ -1,0 +1,6 @@
+{
+  "Default": "An internal error occurred during your request!",
+  "NotFound": "Not Found",
+  "InvalidRequest": "Invalid Request.",
+  "Concurrency": "The data you submitted has already been modified by another user. Discard your changes and try again."
+}

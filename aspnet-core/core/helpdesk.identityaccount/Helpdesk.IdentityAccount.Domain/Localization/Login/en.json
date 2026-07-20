@@ -1,0 +1,11 @@
+{
+  "BEOnly:Login:Title": "Log in",
+  "BEOnly:Login:Remember:Label": "Remember me?",
+  "BEOnly:Login:Link:ForgotYourPassword": "Forgot your password?",
+  "BEOnly:Login:Link:ResendEmailConfirmation": "Resend email confirmation",
+  "BEOnly:Login:Error:InvalidInput": "Invalid email or password.",
+  "BEOnly:Login:Error:EmailConfirm": "Please confirm your email.",
+  "BEOnly:Login:Error:LockedOut": "User account locked out.",
+  "BEOnly:Login:Error:AccessFailed": "Invalid login attempt. You have {0} left.",
+  "BEOnly:Login:Error:LockedForOneDay": "User locked for {0} hours."
+}

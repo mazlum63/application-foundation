@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\helpdesk.base\Helpdesk.Base.Infrastructure\Helpdesk.Base.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\helpdesk.base\Helpdesk.Base.Shared\Helpdesk.Base.Shared.csproj" />
+    <ProjectReference Include="..\..\helpdesk.identityaccount\Helpdesk.IdentityAccount.Infrastructure\Helpdesk.IdentityAccount.Infrastructure.csproj" />
+    <ProjectReference Include="..\Helpdesk.Core.Application\Helpdesk.Core.Application.csproj" />
+  </ItemGroup>
+
+</Project>

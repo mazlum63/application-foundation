@@ -1,0 +1,4 @@
+{
+  "BEOnly:ResetPassword:Title": "Passwort zurücksetzen",
+  "BEOnly:ResetPassword:Error:CodeRequired": "Zum Zurücksetzen des Passworts ist ein Code erforderlich."
+}

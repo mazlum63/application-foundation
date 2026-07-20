@@ -1,0 +1,48 @@
+﻿body {
+    box-sizing: border-box;
+    list-style: none;
+}
+
+    body .bgc-warn {
+        background-color: #f44336 !important;
+        color: #fff !important;
+    }
+
+* {
+    box-sizing: border-box;
+}
+
+
+.side-menu li {
+    padding: 0 10px;
+}
+
+    .side-menu li:hover {
+        background-color: #333;
+    }
+
+
+.page-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100vh;
+    max-height: 1000px;
+}
+
+@media (max-width: 768px) {
+    .side-menu {
+        height: initial !important;
+        max-height: 400px
+    }
+
+    .side-menu h1 {
+        font-size: 2rem;
+    }
+    .page-container {
+        align-items: start;
+        padding: 20px;
+        max-height: initial;
+    }
+}
